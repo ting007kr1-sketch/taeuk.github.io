@@ -39,14 +39,16 @@ a.map{display:inline-block;font-size:13.5px;font-weight:500;color:var(--sea);tex
 .item.food-note{border-style:dashed}
 footer{max-width:720px;margin:0 auto;padding:0 18px 40px;color:var(--mute);font-size:13.5px}
 .mapwrap{max-width:720px;margin:0 auto;padding:6px 18px 4px}.mapbar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.mapbar button{font:inherit;font-size:13.5px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.mapbar button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mapbox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;--seabg:#dcebec;--land:#f6f2e8;--cst:#9fb0ad}.mapbox svg{display:block;width:100%;min-width:640px;height:auto}.sea{fill:var(--seabg)}.land{fill:var(--land);stroke:var(--cst);stroke-width:2;stroke-linejoin:round}.lbl{font-size:13px;fill:var(--mute);text-anchor:middle}.mk{cursor:pointer;outline:none}.mk .sh{stroke:#fff;stroke-width:2}.mk.sel .sh,.mk:focus-visible .sh{stroke:var(--ink);stroke-width:3}.num{fill:#fff;font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central;pointer-events:none}.info{margin-top:10px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14.5px}.mapnote{font-size:13px;color:var(--mute);margin:8px 0 0}.bd{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-bottom:3px;cursor:pointer}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mapbox{--seabg:#1f3032;--land:#2b3234;--cst:#4a5a5c}}:root[data-theme="dark"] .mapbox{--seabg:#1f3032;--land:#2b3234;--cst:#4a5a5c}@media (max-width:420px){.item{grid-template-columns:1fr;gap:2px}.tag{display:flex;align-items:center;gap:6px}.bd{margin-bottom:0}}
+.mapbox{height:440px;overflow:hidden}.mkr{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font:700 13px/24px 'Noto Sans KR',sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer}.mkr.stay{border-radius:7px}.mkr.alt{background:#fff;color:var(--c);border-color:var(--c)}.mkr.sel{box-shadow:0 0 0 3px #222}.mapfail{padding:18px;margin:0;font-size:14px;color:var(--mute)}
 </style>
+<script src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=4124037bc30d78ef2b9530d1f173c563&libraries=services&autoload=false"></script>
 </head>
 <body>
 <header>
 <h1>제주 여행 일정</h1>
 <p class="sub">2026년 12월 11일(금) – 14일(월) · 3박 4일</p>
 </header>
-<section class="mapwrap" id="mapsec"><h2>지도로 보는 동선</h2><p class="date">번호는 방문 순서입니다</p><div class="mapbar" id="mapbar"></div><div class="mapbox" id="map"></div><div class="info" id="info">지도의 번호를 누르면 장소 정보가 나옵니다.</div><p class="mapnote">사각형은 숙소, 속이 빈 원은 2안입니다. 위치는 개략적이고 선은 실제 도로가 아닌 직선입니다. 정확한 위치와 길 안내는 카카오맵 링크를 이용하세요.</p></section><nav><div id="nav"></div></nav>
+<section class="mapwrap" id="mapsec"><h2>지도로 보는 동선</h2><p class="date">번호는 방문 순서입니다</p><div class="mapbar" id="mapbar"></div><div class="mapbox" id="map"></div><div class="info" id="info">지도의 번호를 누르면 장소 정보가 나옵니다.</div><p class="mapnote">사각형은 숙소, 속이 빈 원은 2안입니다. 선은 방문 순서를 직선으로 이은 것이고 실제 도로와 다릅니다. 길 안내는 카카오맵 링크를 이용하세요.</p></section><nav><div id="nav"></div></nav>
 <main id="app"></main>
 <footer>식당 운영 시간과 휴무일은 방문 전에 카카오맵에서 다시 확인하세요.</footer>
 
@@ -109,7 +111,74 @@ days.forEach(function(d){
 });
 document.getElementById("nav").innerHTML=nav;
 document.getElementById("app").innerHTML=app;
-(function(){var C={'수영밥상':[33.462,126.455],'식당마요네즈':[33.45,126.33],'용꽈배기 삼성혈본점':[33.5,126.53],'커피템플':[33.45,126.57],'064노트':[33.412,126.265],'한라산아래첫마을 영농조합법인':[33.305,126.34],'태성흑돈':[33.2455,126.5535],'제주약수터본점':[33.254,126.57],'호텔브릿지 서귀포':[33.239,126.5685],'예원이네은갈치조림':[33.2545,126.4105],'마농토스트':[33.2575,126.5575],'마노커피하우스':[33.2535,126.4165],'켄싱턴리조트 제주중문':[33.2455,126.4095],'고씨네천지국':[33.2585,126.5805],'백한철꽈배기식빵':[33.2765,126.7215],'소금바치순이네':[33.5235,126.8575],'삼일삼오 펜션':[33.5225,126.8905],'말젯문':[33.54,126.75],'픽업카페 본점':[33.4985,126.5385],'오는정김밥':[33.2395,126.5565]};var col=['#e07b22','#1f9aa3','#8a5cc2','#d64545','#7d868c'];var fn=['12/11','12/12','12/13','12/14'];function X(g){return (g-126.12)*834+30}function Y(a){return (33.6-a)*1000+20}var shore=[[33.34,126.165],[33.41,126.25],[33.46,126.31],[33.5,126.4],[33.52,126.5],[33.54,126.6],[33.56,126.7],[33.56,126.78],[33.53,126.87],[33.47,126.93],[33.4,126.9],[33.33,126.84],[33.27,126.75],[33.25,126.65],[33.24,126.55],[33.24,126.45],[33.23,126.35],[33.2,126.27],[33.26,126.18]];var s='<svg viewBox="0 0 800 500" role="img" aria-label="제주 일정 동선 개략도"><rect class="sea" width="800" height="500"/><polygon class="land" points="'+shore.map(function(p){return X(p[1]).toFixed(0)+','+Y(p[0]).toFixed(0)}).join(' ')+'"/>';[['제주시',33.585,126.52],['구좌',33.59,126.83],['서귀포',33.205,126.56],['중문',33.205,126.4],['성산',33.43,126.96]].forEach(function(l){s+='<text class="lbl" x="'+X(l[2]).toFixed(0)+'" y="'+Y(l[1]).toFixed(0)+'">'+l[0]+'</text>'});s+='<text class="lbl" x="475" y="258">▲ 한라산</text>';days.forEach(function(d,i){var pl=[],mk='',n=0;d.items.forEach(function(it,j){var list=it.alts||[it],num=null;list.forEach(function(a,k){var c=C[a.n];if(!c)return;if(num===null){n++;num=n}var x=X(c[1]),y=Y(c[0]);if(k===0)pl.push(x.toFixed(0)+','+y.toFixed(0));var shape=it.stay?'<rect class="sh" x="'+(x-11).toFixed(0)+'" y="'+(y-11).toFixed(0)+'" width="22" height="22" rx="5"':'<circle class="sh" cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="11"';var st=k?'style="fill:var(--land);stroke:'+col[i]+';stroke-width:2.5"':'style="fill:'+col[i]+'"';mk+='<g class="mk" tabindex="0" role="button" aria-label="'+esc(a.n)+'" data-d="'+i+'" data-j="'+j+'" data-k="'+k+'">'+shape+' '+st+'/><text class="num" x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'"'+(k?' style="fill:'+col[i]+'"':'')+'>'+num+'</text></g>'});it._num=num});s+='<g class="dg" data-d="'+i+'">'+(pl.length>1?'<polyline points="'+pl.join(' ')+'" fill="none" stroke="'+col[i]+'" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>':'')+mk+'</g>'});var box=document.getElementById('map'),info=document.getElementById('info'),bar=document.getElementById('mapbar');box.innerHTML=s+'</svg>';var bh='<button class="on" data-f="all">전체</button>';for(var q=0;q<4;q++)bh+='<button data-f="'+q+'">'+(q+1)+'일차 '+fn[q]+'</button>';bar.innerHTML=bh;bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(bar.children,function(x){x.classList.toggle('on',x===b)});var f=b.dataset.f;[].forEach.call(box.querySelectorAll('.dg'),function(g){g.style.display=(f==='all'||g.dataset.d===f)?'':'none'})});function show(i,j,k){var it=days[i].items[j],a=(it.alts||[it])[k];[].forEach.call(box.querySelectorAll('.mk'),function(m){m.classList.toggle('sel',m.dataset.d==i&&m.dataset.j==j&&m.dataset.k==k)});var h='<b>'+esc(days[i].title+' · '+it.t)+(a.l?' '+esc(a.l):'')+'</b><br>'+esc(a.n);if(a.a)h+='<br><span class="addr">'+esc(a.a)+'</span>';if(a.u)h+='<br><a class="map" href="'+a.u+'" target="_blank" rel="noopener">카카오맵에서 보기</a>';info.innerHTML=h}box.addEventListener('click',function(e){var g=e.target.closest('.mk');if(g)show(+g.dataset.d,+g.dataset.j,+g.dataset.k)});box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var g=e.target.closest('.mk');if(g){e.preventDefault();show(+g.dataset.d,+g.dataset.j,+g.dataset.k)}}});days.forEach(function(d,i){var els=document.querySelectorAll('#'+d.id+' .item');d.items.forEach(function(it,j){if(it._num&&els[j]){els[j].querySelector('.tag').insertAdjacentHTML('afterbegin','<span class="bd" data-d="'+i+'" data-j="'+j+'" style="background:'+col[i]+'">'+it._num+'</span>')}})});document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('.bd');if(b){show(+b.dataset.d,+b.dataset.j,0);document.getElementById('mapsec').scrollIntoView()}})})();
+(function(){
+var col=['#e07b22','#1f9aa3','#8a5cc2','#d64545','#7d868c'];
+var fn=['12/11','12/12','12/13','12/14'];
+var fb={'수영밥상':[33.462,126.455],'식당마요네즈':[33.45,126.33],'용꽈배기 삼성혈본점':[33.5,126.53],'커피템플':[33.45,126.57],'064노트':[33.412,126.265],'한라산아래첫마을 영농조합법인':[33.305,126.34],'태성흑돈':[33.2455,126.5535],'제주약수터본점':[33.254,126.57],'호텔브릿지 서귀포':[33.239,126.5685],'예원이네은갈치조림':[33.2545,126.4105],'마농토스트':[33.2575,126.5575],'마노커피하우스':[33.2535,126.4165],'켄싱턴리조트 제주중문':[33.2455,126.4095],'고씨네천지국':[33.2585,126.5805],'백한철꽈배기식빵':[33.2765,126.7215],'소금바치순이네':[33.5235,126.8575],'삼일삼오 펜션':[33.5225,126.8905],'말젯문':[33.54,126.75],'픽업카페 본점':[33.4985,126.5385],'오는정김밥':[33.2395,126.5565]};
+var box=document.getElementById('map'),info=document.getElementById('info'),bar=document.getElementById('mapbar');
+var pts=[],map=null,lines=[],view=function(){};
+days.forEach(function(d,i){var n=0;d.items.forEach(function(it,j){var list=it.alts||[it],num=null;list.forEach(function(a,k){if(!a.a)return;if(num===null){n++;num=n}pts.push({d:i,j:j,k:k,it:it,a:a,num:num})});it._num=num})});
+function show(p){
+ pts.forEach(function(q){if(q.el)q.el.classList.toggle('sel',q===p)});
+ var a=p.a,h='<b>'+esc(days[p.d].title+' · '+p.it.t)+(a.l?' '+esc(a.l):'')+'</b><br>'+esc(a.n);
+ if(a.a)h+='<br><span class="addr">'+esc(a.a)+'</span>';
+ if(p.approx)h+='<br><span class="addr">위치를 정확히 찾지 못해 대략적인 위치로 표시했습니다.</span>';
+ if(a.u)h+='<br><a class="map" href="'+a.u+'" target="_blank" rel="noopener">카카오맵에서 보기</a>';
+ info.innerHTML=h;
+ if(map&&p.pos)map.panTo(p.pos);
+}
+days.forEach(function(d,i){var els=document.querySelectorAll('#'+d.id+' .item');d.items.forEach(function(it,j){if(it._num&&els[j]){els[j].querySelector('.tag').insertAdjacentHTML('afterbegin','<span class="bd" data-d="'+i+'" data-j="'+j+'" style="background:'+col[i]+'">'+it._num+'</span>')}})});
+document.getElementById('app').addEventListener('click',function(e){var b=e.target.closest('.bd');if(!b)return;var p=pts.filter(function(q){return q.d==b.dataset.d&&q.j==b.dataset.j&&q.k===0})[0];if(p){show(p);document.getElementById('mapsec').scrollIntoView()}});
+var bh='<button class="on" data-f="all">전체</button>';for(var q=0;q<4;q++)bh+='<button data-f="'+q+'">'+(q+1)+'일차 '+fn[q]+'</button>';
+bar.innerHTML=bh;
+bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(bar.children,function(x){x.classList.toggle('on',x===b)});view(b.dataset.f)});
+function fail(m){box.innerHTML='<p class="mapfail">'+m+'</p>'}
+if(typeof kakao==='undefined'||!kakao.maps){fail('지도를 불러오지 못했습니다. 카카오 개발자 콘솔의 JavaScript SDK 도메인에 이 사이트 주소(https://ting007kr1-sketch.github.io)가 등록되어 있는지 확인하세요.');return}
+kakao.maps.load(function(){
+ map=new kakao.maps.Map(box,{center:new kakao.maps.LatLng(33.38,126.55),level:10});
+ map.addControl(new kakao.maps.MapTypeControl(),kakao.maps.ControlPosition.TOPRIGHT);
+ map.addControl(new kakao.maps.ZoomControl(),kakao.maps.ControlPosition.RIGHT);
+ var geo=new kakao.maps.services.Geocoder(),ps=new kakao.maps.services.Places(),OK=kakao.maps.services.Status.OK,left=pts.length;
+ function done(){
+  left--;if(left>0)return;
+  pts.forEach(function(p){
+   if(!p.pos)return;
+   var el=document.createElement('div');
+   el.className='mkr'+(p.it.stay?' stay':'')+(p.k?' alt':'');
+   el.style.setProperty('--c',col[p.d]);el.textContent=p.num;
+   el.addEventListener('click',function(){show(p)});
+   p.el=el;
+   p.ov=new kakao.maps.CustomOverlay({position:p.pos,content:el,xAnchor:.5,yAnchor:.5,zIndex:p.k?1:2,clickable:true});
+   p.ov.setMap(map);
+  });
+  days.forEach(function(d,i){
+   var path=pts.filter(function(p){return p.d===i&&p.k===0&&p.pos}).map(function(p){return p.pos});
+   if(path.length>1&&i<4){lines[i]=new kakao.maps.Polyline({path:path,strokeWeight:4,strokeColor:col[i],strokeOpacity:.8,strokeStyle:'solid'});lines[i].setMap(map)}
+  });
+  view('all');
+ };
+ view=function(f){
+  pts.forEach(function(p){if(p.ov)p.ov.setMap(f==='all'||String(p.d)===f?map:null)});
+  lines.forEach(function(l,i){if(l)l.setMap(f==='all'||String(i)===f?map:null)});
+  var b=new kakao.maps.LatLngBounds(),c=0;
+  pts.forEach(function(p){if(p.pos&&(f==='all'||String(p.d)===f)){b.extend(p.pos);c++}});
+  if(c)map.setBounds(b,70,40,40,40);
+ };
+ pts.forEach(function(p){
+  var t=p.a.a.replace(/\s*\d+층$/,'').replace(/\s*회색지붕 돌집$/,'');
+  if(!/^제주/.test(t))t='제주특별자치도 제주시 '+t;
+  geo.addressSearch(t,function(r,st){
+   if(st===OK&&r.length){p.pos=new kakao.maps.LatLng(r[0].y,r[0].x);done();return}
+   ps.keywordSearch(p.a.n+' 제주',function(r2,st2){
+    if(st2===OK&&r2.length){p.pos=new kakao.maps.LatLng(r2[0].y,r2[0].x)}
+    else if(fb[p.a.n]){p.pos=new kakao.maps.LatLng(fb[p.a.n][0],fb[p.a.n][1]);p.approx=true}
+    done();
+   });
+  });
+ });
+});
+})();
+
 </script>
 </body>
 </html>
